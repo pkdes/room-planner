@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        #planner {
+            border: 1px solid #ccc;
+            height: 500px;
+            position: relative;
+            background-color: #fff;
+        }
+        .furniture {
+            position: absolute;
+            border: 1px solid #000;
+            background-color: #add8e6;
+            cursor: move;
+        }
+    </style>
+</head>
+<body>
+    <h1>Room Layout & Furniture Planner</h1>
+    <div id="planner"></div>
+    <script>
+        const planner = document.getElementById('planner');
+
+        function addFurniture(x, y, width, height, name) {
+            const furniture = document.createElement('div');
+            furniture.classList.add('furniture');
+            furniture.style.width = width + 'px';
+            furniture.style.height = height + 'px';
+            furniture.style.left = x + 'px';
+            furniture.style.top = y + 'px';
+            furniture.innerText = name;
+
+            // Make movable
+            furniture.onmousedown = function(e) {
+                let shiftX = e.clientX - furniture.getBoundingClientRect().left;
+                let shiftY = e.clientY - furniture.getBoundingClientRect().top;
+
+                function moveAt(pageX, pageY) {
+                    furniture.style.left = pageX - shiftX + 'px';
+                    furniture.style.top = pageY - shiftY + 'px';
+                }
+
+                function onMouseMove(e) {
+                    moveAt(e.pageX, e.pageY);
+                }
+
+                document.addEventListener('mousemove', onMouseMove);
+                furniture.onmouseup = function() {
+                    document.removeEventListener('mousemove', onMouseMove);
+                    furniture.onmouseup = null;
+                };
+            };
+
+            planner.appendChild(furniture);
+        }
+
+        // Example furniture items
+        addFurniture(50, 50, 100, 50, 'Sofa');
+        addFurniture(200, 50, 80, 40, 'Table');
+        addFurniture(150, 150, 70, 40, 'Chair');
+    </script>
+</body>
+</html>
